@@ -1,0 +1,86 @@
+{% extends 'members/base.html' %}
+
+{% block content %}
+
+<h5 class="mb-3 text-center">Admin Panel - Members</h5>
+
+<!-- Add Member Button -->
+<div class="mb-3 text-end">
+    <a href="{% url 'addpage' %}" class="btn btn-success btn-sm">Add Member</a>
+</div>
+
+<!-- Search / Filter Form -->
+<form method="get" class="row g-2 mb-3">
+
+  <div class="col-md-4">
+    <input
+      type="text"
+      name="search"
+      class="form-control"
+      placeholder="Search by name"
+      value="{{ request.GET.search }}"
+    >
+  </div>
+
+  <div class="col-md-4">
+    <select name="department" class="form-control">
+      <option value="">All Departments</option>
+      {% for dept in departments %}
+        <option value="{{ dept }}"
+          {% if request.GET.department == dept %}selected{% endif %}
+        >
+          {{ dept }}
+        </option>
+      {% endfor %}
+    </select>
+  </div>
+
+  <div class="col-md-4">
+    <button type="submit" class="btn btn-primary">Filter</button>
+    <a href="{% url 'adminview' %}" class="btn btn-secondary">Reset</a>
+  </div>
+
+</form>
+
+<!-- Members Table -->
+<table class="table table-bordered table-striped text-center table-sm">
+    <thead class="table-dark">
+        <tr>
+            <th>#</th>
+            <th>Firstname</th>
+            <th>Lastname</th>
+            <th>Email</th>
+            <th>Phone</th>
+            <th>Department</th>
+            <th>Salary</th>
+            <th>Joined Date</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for member in data %}
+        <tr>
+            <td>{{ forloop.counter }}</td>
+            <td>{{ member.firstname }}</td>
+            <td>{{ member.lastname }}</td>
+            <td>{{ member.email }}</td>
+            <td>{{ member.phone }}</td>
+            <td>{{ member.department }}</td>
+            <td>{{ member.salary }}</td>
+            <td>{{ member.joined_date }}</td>
+            <td>
+                <a href="{% url 'modify' member.id %}" class="btn btn-warning btn-sm">Edit</a>
+                <a href="{% url 'delete' member.id %}" class="btn btn-danger btn-sm"
+                onclick="return confirm('Are you sure?')">Delete</a>
+            </td>
+        </tr>
+        {% empty %}
+        <tr>
+            <td colspan="9">No records found.</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+
+  </table>
+
+{% endblock %}

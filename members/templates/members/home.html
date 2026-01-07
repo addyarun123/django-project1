@@ -1,0 +1,175 @@
+{% extends 'members/base.html' %}
+
+{% block content %}
+
+<!-- HERO / WELCOME SECTION -->
+<div class="row align-items-center mb-5">
+  <div class="col-md-6">
+    <h1 class="fw-bold mb-3">Employee Management System</h1>
+    <p class="text-muted mb-4">
+      Manage employees easily, quickly, and securely using a simple dashboard.
+    </p>
+    
+    <a href="{% url 'addpage' %}" class="btn btn-success btn-sm me-2">
+      ➕ Add Member
+    </a>
+    <a href="{% url 'showrecord' %}" class="btn btn-outline-primary btn-sm">
+      📋 View Members
+    </a>
+  </div>
+
+  <div class="col-md-6 text-center">
+    <!-- Simple illustration using Bootstrap icon style text -->
+    <div class="p-4 bg-light rounded shadow-sm">
+      <h4 class="mb-2">Smart Employee Control</h4>
+      <p class="small text-muted mb-0">
+        Add • View • Update • Delete employee records
+      </p>
+    </div>
+  </div>
+</div>
+
+<!-- FEATURE CARDS -->
+<div class="row text-center mb-5">
+  <div class="col-md-4 mb-3">
+    <div class="card shadow-sm h-100">
+      <div class="card-body">
+        <h5>👤 Manage Employees</h5>
+        <p class="small text-muted">
+          Add, edit, and delete employee records easily.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-md-4 mb-3">
+    <div class="card shadow-sm h-100">
+      <div class="card-body">
+        <h5>🔍 Quick Access</h5>
+        <p class="small text-muted">
+          View employee details in a clean table format.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-md-4 mb-3">
+    <div class="card shadow-sm h-100">
+      <div class="card-body">
+        <h5>🔐 Secure System</h5>
+        <p class="small text-muted">
+          Separate admin and user level access.
+        </p>
+      </div>
+    </div>
+  </div>
+</div>
+<!-- ABOUT / WELCOME SECTION -->
+<div class="card shadow-sm mb-5">
+  <div class="card-body">
+    <h4 class="mb-3">Welcome to Employee Management System</h4>
+
+    <p class="text-muted">
+      The Employee Management System is designed to simplify the process of
+      managing employee records in an organization. This system allows users
+      to add, view, update, and delete employee information efficiently
+      through a clean and user-friendly dashboard.
+    </p>
+
+    <p class="text-muted mb-0">
+      It helps administrators track employee details such as department,
+      salary, and joining date while providing real-time insights like total
+      employees, average salary, and recent joiners.
+    </p>
+  </div>
+</div>
+
+<!-- DASHBOARD SUMMARY (STATIC FOR NOW) -->
+<div class="row text-center mb-4">
+
+  <!-- Total Employees -->
+  <div class="col-md-3 mb-3">
+    <a href="{% url 'showrecord' %}" class="text-decoration-none">
+      <div class="card bg-primary text-white shadow-sm">
+        <div class="card-body">
+          <h6>Total Employees</h6>
+          <h4>{{ total_employees }}</h4>
+        </div>
+      </div>
+    </a>
+  </div>
+
+  <!-- Departments -->
+  <div class="col-md-3 mb-3">
+    <a href="{% url 'adminview' %}" class="text-decoration-none">
+      <div class="card bg-success text-white shadow-sm">
+        <div class="card-body">
+          <h6>Departments</h6>
+          <h4>{{ departments }}</h4>
+        </div>
+      </div>
+    </a>
+  </div>
+
+  <!-- Average Salary -->
+  <div class="col-md-3 mb-3">
+    <div class="card bg-warning text-white shadow-sm">
+      <div class="card-body">
+        <h6>Average Salary</h6>
+        <h4>
+          {% if avg_salary %}
+            {{ avg_salary|floatformat:0 }}
+          {% else %}
+            0
+          {% endif %}
+        </h4>
+      </div>
+    </div>
+  </div>
+
+  <!-- New Joiners -->
+  <div class="col-md-3 mb-3">
+    <a href="{% url 'showrecord' %}" class="text-decoration-none">
+      <div class="card bg-danger text-white shadow-sm">
+        <div class="card-body">
+          <h6>New Joiners</h6>
+          <h4>{{ recent_joiners }}</h4>
+        </div>
+      </div>
+    </a>
+  </div>
+
+</div>
+<div class="card shadow-sm mt-4">
+  <div class="card-body">
+    <h5 class="mb-3">Recent Employees</h5>
+
+    <table class="table table-sm table-bordered">
+      <thead class="table-light">
+        <tr>
+          <th>ID</th>
+          <th>Name</th>
+          <th>Department</th>
+          <th>Joined Date</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for emp in recent_employees %}
+        <tr>
+          <td>{{ forloop.counter }}</td>
+          <td>{{ emp.firstname }} {{ emp.lastname }}</td>
+          <td>{{ emp.department }}</td>
+          <td>{{ emp.joined_date }}</td>
+        </tr>
+        {% empty %}
+        <tr>
+          <td colspan="4" class="text-center text-muted">
+            No recent employees
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,61 @@
+<nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+  <div class="container-fluid">
+    <a class="navbar-brand" href="#">Employee Management</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav ms-auto">
+
+  <li class="nav-item">
+    <a class="nav-link" href="{% url 'home' %}">Home</a>
+  </li>
+ {% if user.is_authenticated%}
+    <li class="nav-item">
+      <a class="nav-link" href="{% url 'addpage' %}">Add Employee</a>
+    </li>
+  {%else%}
+    <li class="nav-item">
+      <a class="nav-link" href="{% url 'register' %}">Add Employee</a>
+    </li> 
+  {% endif %}
+
+  <li class="nav-item">
+    <a class="nav-link" href="{% url 'showrecord' %}">Show Employee</a>
+  </li>
+
+  <!--  ADMIN PANEL  -->
+  <li class="nav-item">
+    <a class="nav-link text-warning fw-bold"
+       href="{% url 'adminview' %}">
+       Admin Panel
+    </a>
+  </li>
+
+  {% if user.is_authenticated %}
+    <!-- LOGOUT -->
+    <li class="nav-item">
+      <form method="post" action="{% url 'logout' %}" style="display:inline;">
+        {% csrf_token %}
+        <button type="submit" class="btn btn-link nav-link">
+          Logout
+        </button>
+      </form>
+    </li>
+  {% else %}
+    <li class="nav-item">
+      <a class="nav-link" href="{% url 'register' %}">Register</a>
+    </li>
+    <li class="nav-item">
+      <a class="nav-link" href="{% url 'login' %}">Login</a>
+    </li>
+  {% endif %}
+
+</ul>
+    </div>
+  </div>
+</nav>
+
+<div class="container mt-4">
+    <h1 class="mb-4 text-start">Employee Management</h1> 
+</div>

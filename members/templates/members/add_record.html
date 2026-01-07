@@ -1,0 +1,61 @@
+{% extends 'members/base.html' %}
+
+{% block content %}
+
+<div class="row justify-content-center">
+  <div class="col-md-4 col-lg-6">
+
+    <div class="card shadow-sm py-2 px-3">
+      <h6 class="mb-2 text-center ">Add Member</h6>
+
+      <form method="POST">
+        {% csrf_token %}
+
+        <div class="mb-1">
+          <label class="form-label medium ">Firstname</label>
+          <input type="text" name="firstname" class="form-control form-control-sl" required>
+        </div>
+
+        <div class="mb-1">
+          <label class="form-label medium ">Lastname</label>
+          <input type="text" name="lastname" class="form-control form-control-sl" required>
+        </div>
+
+        <div class="mb-1">
+          <label class="form-label medium">Email</label>
+          <input type="email" name="email" class="form-control form-control-sl" required>
+        </div>
+
+        <div class="mb-1">
+          <label class="form-label medium">Phone</label>
+          <input type="text" name="phone" class="form-control form-control-sl" required>
+        </div>
+
+        <div class="mb-1">
+          <label class="form-label medium ">Department</label>
+          <input type="text" name="department" class="form-control form-control-sl" required>
+        </div>
+
+        <div class="mb-1">
+          <label class="form-label medium">Salary</label>
+          <input type="number" name="salary" class="form-control form-control-sl" required>
+        </div>
+
+        <div class="mb-2">
+          <label class="form-label medium ">Joined Date</label>
+          <input type="date" name="joined_date" class="form-control form-control-sl" required>
+        </div>
+
+        <div class="text-center">
+          <button type="submit" class="btn btn-success btn-sl px-4">
+            Add
+          </button>
+        </div>
+
+      </form>
+    </div>
+
+  </div>
+</div>
+
+{% endblock %}
